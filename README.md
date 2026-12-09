@@ -4,7 +4,7 @@
 [![Architecture](https://img.shields.io/badge/Dual--Brain-bf1__ai__brain%20%2B%20bf1__vehicle__brain-10b981.svg)](#核心亮点)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20BF1%20Offline-0f172a.svg)](#环境前提)
 
-依托 **Battlefield 1 离线框架**（`BF1OFFLINE.exe` + `bf1bot.dll v3.6.14`），从底层独立研发的两大纯 C++ AI 系统——**步兵独立大脑 `bf1_ai_brain`** 与 **载具独立大脑 `bf1_vehicle_brain`**，配套独立无弹窗 WinUI 3 风格桌面客户端与一键安装程序，支持局内热切难度与参数、无损模式切换（联机零残留）与增量热更新。
+依托 **Misaka_Mikoto_01大佬的Battlefield 1 离线框架**（`BF1OFFLINE.exe` + `bf1bot.dll v3.6.14`），从底层独立研发的两大纯 C++ AI 系统——**步兵独立大脑 `bf1_ai_brain`** 与 **载具独立大脑 `bf1_vehicle_brain`**，配套独立无弹窗 WinUI 3 风格桌面客户端与一键安装程序，支持局内热切难度与参数、无损模式切换（联机零残留）与增量热更新。
 
 ---
 
