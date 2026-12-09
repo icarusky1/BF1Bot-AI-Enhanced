@@ -6,6 +6,6 @@
   "notes": "v1.0.0 首发正式版：独立步兵大脑 bf1_ai_brain + 独立载具大脑 bf1_vehicle_brain，无框 WinUI 3 桌面客户端与一键安装程序。",
   "download_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Portable-v1.0.0.zip",
   "setup_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Setup-v1.0.0.exe",
-  "sha256": "CEE9FA7D032D5FA772456D8BC50D59E317A358012A01DF49B058FD5AF2F66239",
-  "setup_sha256": "3A0B4038699184DF056921A19A602F285D65DBD7960203E024C52B1A9BF589C5"
+  "sha256": "04397CE587EC54DE3D59D0EF31362DF261AD0DAD18F6B2E1172D3DB7488ADCBB",
+  "setup_sha256": "ECBD011B9902DC5F0D36388A7C8B5B1D5899B84C5E748C19CDD65607261F3984"
 }
