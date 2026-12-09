@@ -1,14 +1,11 @@
 {
-  "schema_version": 1,
   "latest_version": "1.0.0",
-  "tag": "v1.0.0-test",
+  "version": "1.0.0",
   "channel": "stable",
   "released_at": "2026-12-09",
-  "notes": "v1.0.0 私有库热更新连通测试",
-  "repo_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced",
-  "changelog_url": "https://raw.githubusercontent.com/icarusky1/BF1Bot-AI-Enhanced/main/CHANGELOG.md",
-  "download_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0-test/patch-v1.0.0-test.zip",
-  "sha256": "5799DC15038936C83C173B34048C1378FD3EE8C85F8B9AE46B10009DE73EBC1F",
-  "size": 7799,
-  "api_asset_url": "https://api.github.com/repos/icarusky1/BF1Bot-AI-Enhanced/releases/assets/853980300"
+  "notes": "v1.0.0 首发正式版：独立步兵大脑 bf1_ai_brain + 独立载具大脑 bf1_vehicle_brain，无框 WinUI 3 桌面客户端与一键安装程序。",
+  "download_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Portable-v1.0.0.zip",
+  "setup_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Setup-v1.0.0.exe",
+  "sha256": "CEE9FA7D032D5FA772456D8BC50D59E317A358012A01DF49B058FD5AF2F66239",
+  "setup_sha256": "3A0B4038699184DF056921A19A602F285D65DBD7960203E024C52B1A9BF589C5"
 }
