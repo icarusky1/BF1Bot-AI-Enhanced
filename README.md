@@ -37,7 +37,7 @@
 
 ## 环境前提
 
-1. Windows x64 系统，已准备好 Battlefield 1 离线单机环境（`BF1OFFLINE.exe` 与基准 `bf1bot.dll v3.6.14`）。
+1. Windows x64 系统，已准备好 Battlefield 1 离线单机环境。
 2. 已安装 **Python 3.10+**（仅使用标准库，无需 `pip install` 任何第三方包）。
 3. 本仓库/发行包**不包含**游戏本体、`bf1bot.dll` 及任何个人账号信息。
 
