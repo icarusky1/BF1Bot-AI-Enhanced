@@ -21,3 +21,4 @@ config.txt.*.bak
 license_cache.txt
 BF1Offline.db
 dist/
+release_assets/offline_base/
