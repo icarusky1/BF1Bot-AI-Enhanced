@@ -340,8 +340,8 @@
     {
       "id": "tactical_overlay_recorder",
       "status": "implemented_optional",
-      "files": ["scripts/tac_overlay.py", "scripts/tac_recorder.py", "一键打开局内采点器.bat"],
-      "note": "局内悬浮采点器 v2 与图谱编译器"
+      "files": ["scripts/tac_overlay.py", "scripts/tac_recorder.py", "scripts/long_window_eval.py", "scripts/ab_stats.py", "一键打开局内采点器.bat"],
+      "note": "局内悬浮采点器 v2 与图谱编译器（含只读内存读取依赖 long_window_eval / ab_stats）"
     },
     {
       "id": "online_offline_mode_switch",
