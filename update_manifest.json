@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "latest_version": "1.0.0",
+  "tag": "v1.0.0-test",
+  "channel": "stable",
+  "released_at": "2026-12-09",
+  "notes": "v1.0.0 私有库热更新连通测试",
+  "repo_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced",
+  "changelog_url": "https://raw.githubusercontent.com/icarusky1/BF1Bot-AI-Enhanced/main/CHANGELOG.md",
+  "download_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0-test/patch-v1.0.0-test.zip",
+  "sha256": "5799DC15038936C83C173B34048C1378FD3EE8C85F8B9AE46B10009DE73EBC1F",
+  "size": 7799,
+  "api_asset_url": "https://api.github.com/repos/icarusky1/BF1Bot-AI-Enhanced/releases/assets/853980300"
+}
