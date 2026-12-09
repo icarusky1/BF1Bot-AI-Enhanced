@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B%20(Stdlib%20Only)-3776ab.svg)](#快速开始)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20BF1%20Offline-0f172a.svg)](#环境前提)
 
-基于**Misaka_Mikoto_01**的**Bf1bot**离线框架，迭代开发的面向 **Battlefield 1 离线单机环境**的**双引擎 C++ 原生 AI 增强**与现代桌面控制台。  
+基于**Misaka_Mikoto_01**的**Bf1bot**离线框架，迭代开发的面向 **Battlefield 1 离线单机环境**的**双引擎 C++ 原生 AI 增强** (bf1_ai_brain/bf1_vehicle_brain)与现代桌面控制台。  
 零第三方 Python 依赖，支持运行时一键热调与无损安全回滚，并提供**联机零残留**的一键模式切换保护。
 
 ---
