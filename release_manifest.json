@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-09T12:25:00+08:00",
+  "stage_baseline": "stage1_v25_m3 + stage2_14hooks_AN(HookK@0x18006AE07, HookN@0x1800F6A40) + stage3_phase1_0x3F + wave1_0x1F + wave2_full_0x1FFF + wave3_8features_0x7FFF + hell_difficulty + bit15_incendiary_toggle + hc_hd_audit_fixes + conquest_spawn_balance + unlinked_door_rpc (infantry 14 hooks A-N, 10 exports, 5 difficulties incl. hell, 131/131 tests) + vehicle_brain_v3 (16 hooks V1-V15 incl. V15_StationaryGate@0x18006CC1A, 13 exports incl. Veh_ShouldAllowStationaryWeapon, 0x18028BB00..BB78, 11/11 tests) + release_v1.0.0_productization (modern 5-page WebUI desktop launcher, login_helper w/ 409 fix, mode_switcher, emblem CRUD, patch_updater, 4-gate check_release_bundle)",
+  "governance_rule": "每新增、修改或废弃任何对外交付文件、补丁模块、数据资产或可选功能，收尾时必须同步更新本清单；大后期由 check_release_bundle.py 执行三源并集对账与黑名单门禁。",
+  "layer1_third_party_base": {
+    "status": "default_enabled",
+    "source_dir": "release_assets/third_party_3.6.14",
+    "deploy_target": "<BF1_GAME_ROOT>",
+    "upstream_prereq": "bf1bot.dll (v3.6.14, 不打包，由用户离线基础环境提供)",
+    "upstream_bf1bot_dll_sha256": "4516018D57128B9F563F332DD0148BAFB064581558170DB6907C097C8C10285E",
+    "files": [
+      {
+        "name": "dinput8.dll",
+        "path": "release_assets/third_party_3.6.14/dinput8.dll",
+        "size_bytes": 182438,
+        "sha256": "A1F7D03190B37A4B97CC9BF5570EA6BB680F145E105B6D7CE4E147EACA44A6C7",
+        "tuned_vs_external": false,
+        "note": "第三方基础钩子底座，与 external 3.6.14 一致"
+      },
+      {
+        "name": "bf1bot_patches.txt",
+        "path": "release_assets/third_party_3.6.14/bf1bot_patches.txt",
+        "size_bytes": 25085,
+        "sha256": "B5D6F0BCC615AC8BF068E467DDDDBE1DA6F8CC6F9E5F9C17C146FB6C4D96DBDB",
+        "tuned_vs_external": false,
+        "note": "第三方基础补丁表，与 external 3.6.14 一致"
+      },
+      {
+        "name": "bf1bot_spot.ini",
+        "path": "release_assets/third_party_3.6.14/bf1bot_spot.ini",
+        "size_bytes": 1037,
+        "sha256": "DADE5300A4E8A4CBB95AA636767FD13F966486EE983439CC22C6C69D1AD856E4",
+        "tuned_vs_external": true,
+        "note": "实机调优版（含自动 Q 人标记距离 150/600/1000、频控 24/s），严禁用 external 原始副本覆盖"
+      },
+      {
+        "name": "bf1bot_tweaks.ini",
+        "path": "release_assets/third_party_3.6.14/bf1bot_tweaks.ini",
+        "size_bytes": 3002,
+        "sha256": "5486C1702FDB74C7D536530D37C19A587E9B3195CF6CBBDBCE819F5F10469C91",
+        "tuned_vs_external": true,
+        "note": "实机调优版（手雷/载具/性能/AA 调优），严禁用 external 原始副本覆盖"
+      }
+    ],
+    "unused_external_plugins": [
+      {
+        "name": "BF1ConquestScore.dll",
+        "status": "not_deployed",
+        "note": "位于 external/bf1bot-ai-3.6.14，当前实机游戏根目录未启用"
+      },
+      {
+        "name": "BF1EliteDeploy.dll",
+        "status": "not_deployed",
+        "note": "位于 external/bf1bot-ai-3.6.14，当前实机游戏根目录未启用"
+      },
+      {
+        "name": "BF1-Bot-Elite-Deploy.fbmod",
+        "status": "not_deployed",
+        "note": "Frosty Mod，当前实机无 ModData/Frosty 部署"
+      },
+      {
+        "name": "BF1-Verdun-Frontline.fbmod",
+        "status": "not_deployed",
+        "note": "Frosty Mod，当前实机无 ModData/Frosty 部署"
+      }
+    ]
+  },
+  "layer2_loader_patches": {
+    "loader_script": "scripts/bf1_loader.py",
+    "apply_mode": "explicit_per_module_only (严禁直接 apply nav/stage1/all)",
+    "default_enabled": [
+      {
+        "module": "base_patches",
+        "status": "default_enabled",
+        "source": "patches/ (10 base JSON)"
+      },
+      {
+        "module": "targeting_p2_patches",
+        "status": "default_enabled",
+        "source": "patches/ (2 targeting JSON)"
+      },
+      {
+        "module": "nav_patches",
+        "status": "default_enabled",
+        "source": "patches/ (12 nav JSON, 已移除误杀医疗救人距离的 nav-contact-15m)"
+      },
+      {
+        "module": "medic_safe_revive",
+        "status": "default_enabled",
+        "source": "scripts/medic_safe_revive.py",
+        "hook_va": "0x1800F45CE",
+        "slot_va": "0x18028B9E8"
+      },
+      {
+        "module": "nav_door_fix",
+        "status": "default_enabled",
+        "source": "scripts/nav_door_fix.py",
+        "hook_va": "0x180147052",
+        "slot_va": "0x18028B9F0"
+      }
+    ],
+    "default_micro_patches": [
+      {
+        "module": "revive-allow-offroute-nav",
+        "status": "default_enabled",
+        "source": "patches/revive-allow-offroute-nav.json",
+        "address": "0x1800E4602",
+        "reason": "Phase 1 修复: 2B NOP 解除医疗救人 Navigate 原版窄走廊硬限制，修复 target_outside_route 占 70.4% 问题"
+      },
+      {
+        "module": "revive-allow-offroute-q",
+        "status": "default_enabled",
+        "source": "patches/revive-allow-offroute-q.json",
+        "address": "0x1800DD66A",
+        "reason": "Phase 1 修复: 2B NOP 解除医疗救人路线查询原版窄走廊硬限制，保留 38m 最大救援距离"
+      },
+      {
+        "module": "door-open-skip",
+        "status": "default_enabled",
+        "source": "patches/door-open-skip.json",
+        "address": "0x180146365",
+        "reason": "T3 P0-2 修复: 单字节 02->00 (cmp ecx, 2 -> cmp ecx, 0)，仅对真关门 state==1 触发 DoorTransit，砍掉 96% 敞开门误劫持；配合 door-timeout-75 (已校准为 0x5A=90t/3.0s) 与 DoorTransit.phase<2 严格让权"
+      },
+      {
+        "module": "conquest-spawn-ally-weight-4",
+        "status": "default_enabled",
+        "source": "patches/conquest-spawn-ally-weight-4.json",
+        "address": "0x180128B7F",
+        "reason": "HC P1-2: 4B disp32 将征服旗点选点 (0x180128860) 友军拥挤惩罚系数 0.6f -> 4.0f (0x180229118)，0 新增 Hook 且 100% 兼容 dinput8@0x180128C52"
+      },
+      {
+        "module": "conquest-spawn-ally-cap-60",
+        "status": "default_enabled",
+        "source": "patches/conquest-spawn-ally-cap-60.json",
+        "address": "0x180128B8F",
+        "reason": "HC P1-2: 4B disp32 将征服旗点选点友军拥挤惩罚封顶 24.0f -> 60.0f (0x1802735A0)，打破 C 点对 B 点 23.3m 静态垄断，实现 ~40-45% 均衡分流"
+      }
+    ],
+    "optional_or_retired": [
+      {
+        "module": "support-combat-range-5m",
+        "status": "retired_from_default",
+        "source": "patches/support-combat-range-5m.json",
+        "address": "0x18011EBDC",
+        "reason": "HD §3.2 已从默认链撤回（恢复原生 12m），改由 Hook A 动态火线门控 OFF_SUP_CD_HEAL (+0x78) 禁止医疗兵火线掏箱（零伤救人）"
+      },
+      {
+        "module": "nav_corridor_v2",
+        "status": "retired_from_default",
+        "source": "scripts/nav_corridor_v2.py",
+        "reason": "已由 C++ 大脑 L2 路径层取代，自 PID=14872/23912 起退出默认 5 轻底盘（无硬同址冲突，默认不打入）"
+      }
+    ],
+    "deprecated_forbidden": [
+      {
+        "module": "nav-contact-15m",
+        "status": "forbidden",
+        "source": "patches/nav-contact-15m.json",
+        "reason": "历史误判补丁：0x1800E45CF 实为医疗救人距离检查(38m)，改为 15m 会秒杀 70.4% 救人任务，已从 nav_patches 永久移除"
+      },
+      {
+        "module": "nav-staged-45m",
+        "status": "forbidden",
+        "source": "patches/nav-staged-45m.json",
+        "reason": "历史废弃实验补丁（45m 阶段寻路阈值），已禁用，严禁纳入默认交付或注入链"
+      },
+      {
+        "module": "nav_goal_heat",
+        "status": "forbidden",
+        "reason": "与 bf1_ai_brain.dll Hook C (0x1800E5049) 同址硬互斥"
+      },
+      {
+        "module": "nav_edge_tactical",
+        "status": "forbidden",
+        "reason": "与 bf1_ai_brain.dll Hook D (0x1800126AC) 同址硬互斥"
+      },
+      {
+        "module": "l1_lane",
+        "status": "forbidden",
+        "reason": "已被 C++ L1Director + M3 战术图谱取代"
+      },
+      {
+        "module": "legacy_shooting_7pack (v3_real_aim/nofire_fix/p0_vu_error/p1_vu_stopshoot/p2_aim_gate/p4_burst_control/p5_smooth_lag)",
+        "status": "forbidden",
+        "reason": "已 100% 由 bf1_ai_brain.dll VU-Combat V2.5 (Hook E) 取代，严禁叠加注入"
+      }
+    ]
+  },
+  "layer3_cpp_brain_and_runtime": {
+    "core_dll": {
+      "path": "brain/bin/bf1_ai_brain.dll",
+      "status": "default_enabled",
+      "hooks": "A-N (14 hooks, slots 0x18028BA00..0x18028BA68, incl. Hook N @ 0x1800F6A40 / slot 0x18028BA68)",
+      "exports": 10,
+      "exports_list_note": "含 Brain_OnSelectLoadout (Hook N 按等级分武器池)",
+      "phase2_flags_default": "0x7FFF",
+      "default_runtime_flags": {
+        "enable": 1,
+        "combat_enable": 1,
+        "difficulty_preset": 2,
+        "targeting_flags": "0x0F",
+        "phase1_flags": "0x3F (启动器默认勾选全开)",
+        "phase2_flags": "0x7FFF (bit0..bit14 全开：信号弹/重创/炸药/突击冲锋/自研烟雾/突击尖刀/无交火提速/反甲三合一/自研信号弹/杀伤雷快投/避雷火心/门洞探头/开局防转圈/紧急切副武器/高等级强势武器分池 Hook N；启动器支持 Wave 2A/2B/2C/3 分组热切)",
+        "perf_mode": "on (全局发布版启动器默认勾选 PerfMode，一键注入后自动开启，支持随时热切 on/off)"
+      },
+      "offline_tests_baseline": "131/131 PASSED (SharedState=0x220, 14 hooks A-N incl. Hook K @ 0x18006AE07 & Hook N @ 0x1800F6A40, 10 PE64 exports incl. Brain_OnSelectLoadout, 5 difficulties incl. hell + bit15 incendiary toggle, phase2_flags=0x7FFF, brain_tests.exe 不随发行包打包)"
+    },
+    "core_scripts_default": [
+      "scripts/bf1_ai_launcher.py",
+      "scripts/bf1_loader.py",
+      "scripts/brain_loader.py",
+      "scripts/patch_tool.py",
+      "scripts/bot_identity.py",
+      "scripts/medic_safe_revive.py",
+      "scripts/nav_door_fix.py",
+      "scripts/login_helper.py",
+      "scripts/mode_switcher.py",
+      "scripts/patch_updater.py",
+      "scripts/check_release_bundle.py"
+    ],
+    "webui_assets": [
+      "scripts/webui/index.html",
+      "scripts/webui/style.css",
+      "scripts/webui/app.js",
+      "scripts/webui/bg_bf1.jpg",
+      "scripts/webui/app.ico"
+    ],
+    "release_metadata_files": [
+      "version.json",
+      "release_manifest.json"
+    ],
+    "loader_import_dependencies": [
+      "scripts/nav_corridor_v2.py",
+      "scripts/nav_edge_tactical.py",
+      "scripts/nav_goal_heat.py",
+      "scripts/tactical_path_offset.py",
+      "scripts/v3_real_aim.py",
+      "scripts/nofire_fix.py",
+      "scripts/p0_vu_error.py",
+      "scripts/p1_vu_stopshoot.py",
+      "scripts/p2_aim_gate.py",
+      "scripts/p4_burst_control.py",
+      "scripts/p5_smooth_lag.py"
+    ],
+    "launch_shortcuts": [
+      {
+        "path": "启动BF1-AI控制台.bat",
+        "status": "default_enabled",
+        "entry": "pythonw scripts/bf1_ai_launcher.py",
+        "note": "全局发布版现代 5 页 WebUI 桌面控制台（总览 30 钩 + 5 档难度含地狱 + 登录配置与 409 排障 / 细粒度战术控制台含 bit15 燃烧弹与 V15 固定武器热开关 / 在线与离线无损切换 / 玩家名字池与国区 SVG 图章库 / 关于与热更新）"
+      },
+      {
+        "path": "一键打开局内采点器.bat",
+        "status": "optional",
+        "entry": "pythonw scripts/tac_overlay.py"
+      }
+    ],
+    "data_assets": [
+      {
+        "path": "data/bot_names.txt",
+        "status": "default_enabled",
+        "note": "Bot 中文/特色名字池"
+      },
+      {
+        "path": "data/bot_names.default.txt",
+        "status": "default_enabled",
+        "note": "Bot 默认出厂名字池备份（供控制台一键重置恢复）"
+      },
+      {
+        "path": "data/emblems/",
+        "status": "default_enabled",
+        "note": "国区 SVG 图章库（16 SVG + manifest.json + preview.html），后期接入控制台 CRUD"
+      },
+      {
+        "path": "maps/fort_de_vaux.tac.bin",
+        "status": "default_enabled",
+        "source_json": "maps/fort_de_vaux.tac.json",
+        "note": "法乌克斯要塞 v3 战术图谱（18 高点 + 7 条 3D 线路含 HC P1-3 B->A 内场 0.65x 与 C->A 战壕 0.85x 双向线 + 3 禁区已缩窄 bans[1..2] 解除 B->A 误封）"
+      },
+      {
+        "path": "maps/amiens.tac.bin",
+        "status": "default_enabled",
+        "source_json": "maps/amiens.tac.json",
+        "note": "亚眠 v3 战术图谱（25 二楼临窗高点 + 2 禁区）"
+      }
+    ]
+  },
+  "layer3_vehicle_brain": {
+    "status": "default_enabled",
+    "integration_note": "已整合进主控制台 scripts/bf1_ai_launcher.py（默认勾选，一键联注步兵 14 钩 + 载具 16 钩 = 30 钩，联退自动安全回滚；亦可经主控制台按钮或独立快捷方式启动细节微调控制台）",
+    "core_dll": {
+      "path": "vehicle_brain/bin/bf1_vehicle_brain.dll",
+      "status": "default_enabled",
+      "hooks": "V1-V15 (16 hooks: V1..V5, V7..V12, V13a..V13c, V14, V15_StationaryGate@0x18006CC1A; slots 0x18028BB00..0x18028BB78, next_slot=0x18028BB80, zero conflict with infantry 0x18028BA68)",
+      "exports": 13,
+      "exports_list_note": "含第 13 个 PE64 导出 Veh_ShouldAllowStationaryWeapon (V15_StationaryGate, bit13/14 DISABLE_STATIONARY_AA / ALL)",
+      "shared_state": "VehicleSharedState v3 (sizeof=0x170, 34x uint64 counters, ActiveCallGuard)",
+      "default_runtime_flags": {
+        "enable": 1,
+        "flags": "0x7CF (bit0..3 V1 | bit6..8 V2 | bit9..10 V3; behemoth=passthrough; bit13/14 stationary gate hot-toggleable)",
+        "repair_hash": "0x436E6055 (EIARepair, 78%->98%, 3s/1.5s safe delay)",
+        "human_grace_sec": 20
+      },
+      "offline_tests_baseline": "11/11 PASSED (vehicle_brain/bin/vehicle_tests.exe, 不随发行包打包; vehicle_loader.py verify --require-dll 100% PASS)"
+    },
+    "scripts": [
+      "scripts/vehicle_loader.py",
+      "scripts/vehicle_launcher.py"
+    ],
+    "launch_shortcuts": [
+      {
+        "path": "启动BF1-载具AI控制台.bat",
+        "status": "optional_detail_console",
+        "entry": "pythonw scripts/vehicle_launcher.py",
+        "note": "载具独立细节控制台（用于巨兽三态/炮塔转速/投弹脱靶/自修血线等参数实时微调）"
+      }
+    ]
+  },
+  "optional_features": [
+    {
+      "id": "phase1_class_stance_bipod_flags",
+      "status": "implemented_gray_optional",
+      "default": "0x00",
+      "values": ["bit0=yield", "bit1=support_boost", "bit2=cover_crouch", "bit3=bipod", "bit4=range_ext", "bit5=capture_pressure"],
+      "entry": "brain_loader.py phase1-flags <mask>"
+    },
+    {
+      "id": "difficulty_preset_hot_switch",
+      "status": "implemented_optional",
+      "values": ["0=supernoob", "1=noob", "2=nolimit (default)", "3=hard", "4=hell"],
+      "entry": "scripts/bf1_ai_launcher.py / brain_loader.py difficulty"
+    },
+    {
+      "id": "perf_mode_silent_log",
+      "status": "implemented_default_on_in_launcher",
+      "default": "on",
+      "entry": "scripts/bf1_ai_launcher.py / brain_loader.py perf-mode on|off"
+    },
+    {
+      "id": "tactical_overlay_recorder",
+      "status": "implemented_optional",
+      "files": ["scripts/tac_overlay.py", "scripts/tac_recorder.py", "一键打开局内采点器.bat"],
+      "note": "局内悬浮采点器 v2 与图谱编译器"
+    },
+    {
+      "id": "online_offline_mode_switch",
+      "status": "implemented_default_in_launcher",
+      "files": ["scripts/mode_switcher.py"],
+      "note": "已集成至全局发布版四标签页启动器 Tab 2（支持自动探测、SHA-256 校验徽章、一键部署离线底座与联机零残留切回）"
+    },
+    {
+      "id": "emblem_crud_ui",
+      "status": "implemented_default_in_launcher",
+      "note": "已集成至全局发布版四标签页启动器 Tab 3（支持 data/emblems/manifest.json 浏览、导入自定义 .svg、启停切换、自定义删除与 preview.html 预览）"
+    },
+    {
+      "id": "hot_update_and_rollback",
+      "status": "implemented_default_in_launcher",
+      "files": ["scripts/patch_updater.py", "version.json"],
+      "note": "已集成至全局发布版四标签页启动器 Tab 4（支持本地增量 .zip 校验应用、远程更新源检查与一键无损回滚）"
+    },
+    {
+      "id": "release_bundle_verifier",
+      "status": "implemented_release_gate",
+      "files": ["scripts/check_release_bundle.py"],
+      "note": "四道硬门禁发布验收、洁净封包与纯净沙盒闭环自检脚本"
+    }
+  ],
+  "forbidden_privacy_and_dev_blacklist": {
+    "privacy_sensitive_files": [
+      "config.txt",
+      "config.txt.*.bak",
+      "license_cache.txt",
+      "BF1Offline.db",
+      "bf1bot_patch.log",
+      "reports/"
+    ],
+    "dev_artifacts_exclude_from_release": [
+      "brain/bin/obj/",
+      "brain/bin/obj_test/",
+      "brain/bin/brain_tests.exe",
+      "brain/bin/bf1_ai_brain.lib",
+      "brain/bin/bf1_ai_brain.exp",
+      "vehicle_brain/bin/obj/",
+      "vehicle_brain/bin/vehicle_tests.exe",
+      "vehicle_brain/bin/bf1_vehicle_brain.lib",
+      "vehicle_brain/bin/bf1_vehicle_brain.exp",
+      "backups/",
+      "scripts/archive/",
+      "external/"
+    ]
+  }
+}
