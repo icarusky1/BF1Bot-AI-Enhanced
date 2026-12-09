@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "channel": "stable",
   "released_at": "2026-12-09",
-  "notes": "v1.0.0 首发正式版：独立步兵大脑 bf1_ai_brain + 独立载具大脑 bf1_vehicle_brain，无框 WinUI 3 桌面客户端与一键安装程序。",
+  "notes": "v1.0.0 首发正式版：独立步兵大脑 bf1_ai_brain + 独立载具大脑 bf1_vehicle_brain，一键启动自动挂载 30 钩，全量整合包支持 A/B/C 三类玩家一键开玩。",
   "download_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Portable-v1.0.0.zip",
   "setup_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Setup-v1.0.0.exe",
-  "sha256": "6DA91AE0EAECE02D4127F2FA30B093A3EF11C2DDF76912AFEAA1C64299BDE7AF",
-  "setup_sha256": "6E021AF253F8DC1C43986A6DFF3B6E772397FC0596440A00A2B701AB6402CB35"
+  "full_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Full-v1.0.0.zip",
+  "sha256": "2D55B57F9E4B4F94BB85883B68C8E25E35B0ABD57E7F3C673860F83BC48C3071",
+  "setup_sha256": "C686EDA2053491989E14A5C0F4A6580A8EBE50CA2134323BC7C911548757ED97",
+  "full_sha256": "3DE7FCEAF310F49DB690D0AEE02F1A1F3F12CA74B0E7EB81B8211E44C8DF5B21"
 }
