@@ -1,13 +1,13 @@
 {
-  "latest_version": "1.0.0",
-  "version": "1.0.0",
+  "latest_version": "1.0.1",
+  "version": "1.0.1",
   "channel": "stable",
   "released_at": "2026-12-09",
-  "notes": "v1.0.0 首发正式版：独立步兵大脑 bf1_ai_brain + 独立载具大脑 bf1_vehicle_brain，一键启动自动挂载 30 钩，全量整合包支持 A/B/C 三类玩家一键开玩。",
-  "download_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Portable-v1.0.0.zip",
-  "setup_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Setup-v1.0.0.exe",
-  "full_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.0/BF1BotAI-Full-v1.0.0.zip",
-  "sha256": "84FC9C02978FB9C56B61B980F368BF5A93C61EF001DD3CA3C6DF799936CD7270",
-  "setup_sha256": "0D1659E448E3C1D27462344F1B429923FAA49D2017B658C016A98AEB74204E20",
-  "full_sha256": "0BF9E0CB0AE084EA346EBBB683B6FC9461AA1B277DD2B67AD3CAA389E7309C04"
+  "notes": "v1.0.1 启动稳定性热更：修复一键启动换壳空窗报 BF1OFFLINE.exe is not running、自动写入防 EA App 拦截注册表、默认管理员提权运行。",
+  "download_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.1/BF1BotAI-Portable-v1.0.1.zip",
+  "setup_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.1/BF1BotAI-Setup-v1.0.1.exe",
+  "full_url": "https://github.com/icarusky1/BF1Bot-AI-Enhanced/releases/download/v1.0.1/BF1BotAI-Full-v1.0.1.zip",
+  "sha256": "A3EA2C8A630C2BB1EE23336ADCA9B9AD9D8D30332C303486114EE99270293F44",
+  "setup_sha256": "3B79D7D87331B94DD770AFC17F3020E7FAC591579E4FE0931D7EE125F91D94F4",
+  "full_sha256": "797F541ADFD214A02AAFE5752FCB519F242309E2F02416D34D4AA5ED277A9C0A"
 }
